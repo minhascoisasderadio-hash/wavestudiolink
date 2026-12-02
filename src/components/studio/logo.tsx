@@ -1,26 +1,30 @@
-export function WaveMark({ className = "h-8 w-8" }: { className?: string }) {
+import { cn } from "@/lib/utils";
+
+/** Renders the Wave Link logo image with configurable sizing. */
+export function WaveMark({
+  className = "h-10 w-auto",
+  decorative = true,
+}: {
+  className?: string;
+  decorative?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="var(--primary)" />
-      <path
-        d="M5 17c2.5 0 2.5-6 5-6s2.5 10 5 10 2.5-14 5-14 2.5 10 5 10 1.5-2 2-2"
-        fill="none"
-        stroke="var(--primary-foreground)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <img
+      src="/logo.png"
+      alt={decorative ? "" : "Wave Link"}
+      aria-hidden={decorative ? "true" : undefined}
+      width={1024}
+      height={682}
+      className={cn("object-contain", className)}
+    />
   );
 }
 
-export function Logo() {
+/** Primary Wave Link brand logo used in headers and footers. */
+export function Logo({ className = "h-12 w-auto" }: { className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <WaveMark />
-      <span className="font-display text-xl font-bold tracking-tight">
-        Wave<span className="text-primary"> Link</span>
-      </span>
+    <span className="inline-flex items-center">
+      <WaveMark className={className} decorative={false} />
     </span>
   );
 }
