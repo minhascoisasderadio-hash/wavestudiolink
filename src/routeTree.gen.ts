@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConviteIdRouteImport } from './routes/convite.$id'
+import { Route as EstudioIdRouteImport } from './routes/estudio.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConviteIdRoute = ConviteIdRouteImport.update({
+  id: '/convite/$id',
+  path: '/convite/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstudioIdRoute = EstudioIdRouteImport.update({
+  id: '/estudio/$id',
+  path: '/estudio/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/convite/$id': typeof ConviteIdRoute
+  '/estudio/$id': typeof EstudioIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/convite/$id': typeof ConviteIdRoute
+  '/estudio/$id': typeof EstudioIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/convite/$id': typeof ConviteIdRoute
+  '/estudio/$id': typeof EstudioIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/convite/$id' | '/estudio/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/convite/$id' | '/estudio/$id'
+  id: '__root__' | '/' | '/convite/$id' | '/estudio/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConviteIdRoute: typeof ConviteIdRoute
+  EstudioIdRoute: typeof EstudioIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/convite/$id': {
+      id: '/convite/$id'
+      path: '/convite/$id'
+      fullPath: '/convite/$id'
+      preLoaderRoute: typeof ConviteIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estudio/$id': {
+      id: '/estudio/$id'
+      path: '/estudio/$id'
+      fullPath: '/estudio/$id'
+      preLoaderRoute: typeof EstudioIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConviteIdRoute: ConviteIdRoute,
+  EstudioIdRoute: EstudioIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
