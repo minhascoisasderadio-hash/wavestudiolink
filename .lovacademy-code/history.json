@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-02T06:33:41.529Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Coloque essa logo ao projeto",
+      "attachments": [
+        {
+          "name": "Logótipo WAVE Link em néon azul.png",
+          "size": 1445037
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Para usar a logo enviada no projeto, preciso do arquivo da imagem em formato acessível à edição. O anexo visual serve como referência, mas não veio como conteúdo de imagem que eu possa incluir com segurança no código. Envie a logo como arquivo PNG ou SVG para que eu a integre.\n\nNenhuma alteração foi publicada no GitHub."
+    }
+  ]
+}
