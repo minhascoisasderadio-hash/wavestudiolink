@@ -7,9 +7,9 @@ import logo from "@/assets/wave-link-logo.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Wave Link — Seu estúdio ao vivo em qualquer navegador" },
+      { title: "Wave Link — Sua transmissão ao vivo em qualquer navegador" },
       { name: "description", content: "Áudio sobre IP em alta definição para rádio, podcast e transmissões. Crie um estúdio, envie o link e entre no ar." },
-      { property: "og:title", content: "Wave Link — Seu estúdio ao vivo em qualquer navegador" },
+      { property: "og:title", content: "Wave Link — Sua transmissão ao vivo em qualquer navegador" },
       { property: "og:description", content: "Áudio sobre IP em alta definição para rádio, podcast e transmissões." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -56,7 +56,7 @@ function Index() {
             <span className="h-2 w-2 animate-pulse rounded-full bg-onair" /> Ao vivo · Áudio sobre IP
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
-            Seu estúdio ao vivo, <span className="text-gradient">em qualquer navegador.</span>
+            Sua transmissão ao vivo, <span className="text-gradient">em qualquer navegador.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
             Áudio sobre IP em alta definição para rádio, podcast e transmissões. Crie um estúdio, envie o link e entre no ar.
