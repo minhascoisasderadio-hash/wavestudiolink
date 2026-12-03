@@ -110,7 +110,6 @@ export function useStudio({ studioId, role }: Opts) {
   }, []);
 
   const send = useCallback((s: Omit<Signal, "from">) => {
-    console.log("WLDBG send", s.type);
     void channel.current?.send({ type: "broadcast", event: "signal", payload: { ...s, from: myId.current } });
   }, []);
 
@@ -163,7 +162,6 @@ export function useStudio({ studioId, role }: Opts) {
 
   const handleSignal = useCallback(
     async (s: Signal) => {
-      console.log("WLDBG signal", s.type, s.to === myId.current);
       if (s.to !== myId.current) return;
       if (s.type === "offer" && s.sdp) {
         pcs.current.get(s.from)?.close();

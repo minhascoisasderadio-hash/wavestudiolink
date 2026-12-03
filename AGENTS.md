@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Wave Link
+- Studio audio is a WebRTC full mesh (max 12 peers) signalled over Lovable Cloud realtime broadcast/presence on topic `studio:<id>`; no tables, so no data is stored.
+- Opus quality is set by SDP fmtp munging (`tuneOpus`) plus sender maxBitrate; keep both when changing bitrate logic.
+- Host records the mix client-side with WebAudio + MediaRecorder; nothing is uploaded.
