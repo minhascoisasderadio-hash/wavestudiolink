@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AudioWaveform, Disc3, Globe, Radio, SlidersHorizontal, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/studio/logo";
-import logo from "@/assets/wave-link-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,12 +44,12 @@ function Index() {
         <section className="relative mx-auto max-w-6xl px-5 pb-20 pt-16 md:pt-24">
           <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]" />
           <img
-            src={logo.url}
-            alt="Wave Link"
+            src="/wave-studio-logo.jpg"
+            alt="Wave Studio"
             fetchPriority="high"
-            width={1536}
-            height={1024}
-            className="mb-10 h-auto w-full max-w-md rounded-2xl"
+            width={640}
+            height={635}
+            className="mb-10 h-auto w-full max-w-xs rounded-2xl border border-primary/25 shadow-[0_0_50px_-12px_var(--wave-2)]"
           />
           <p className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary">
             <span className="h-2 w-2 animate-pulse rounded-full bg-onair" /> Ao vivo · Áudio sobre IP
